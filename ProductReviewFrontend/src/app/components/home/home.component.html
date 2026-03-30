@@ -1,0 +1,56 @@
+<div class="home-container">
+  <div class="search-sort-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        placeholder="Search products..." 
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+        class="search-input">
+      <button (click)="onSearch()" class="btn-search">Search</button>
+    </div>
+
+    <div class="sort-box">
+      <label for="sort-select">Sort by:</label>
+      <select 
+        id="sort-select" 
+        [(ngModel)]="sortBy" 
+        (change)="onSort()" 
+        class="sort-select">
+        <option value="name">Name</option>
+        <option value="rating">Rating</option>
+        <option value="price">Price</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading products...</div>
+
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="no-products">
+    No products found.
+  </div>
+
+  <div class="products-grid" *ngIf="!isLoading && filteredProducts.length > 0">
+    <div *ngFor="let product of filteredProducts" class="product-card">
+      <img [src]="getProductImage(product)" [alt]="product.name" class="product-image" (error)="onImageError($event)">
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-price">${{ product.price | number: '1.2-2' }}</p>
+        <div class="product-rating">
+          <div class="stars">
+            <span *ngFor="let star of getStarArray(product.averageRating)">
+              {{ getStar(star) }}
+            </span>
+          </div>
+          <span class="rating-value">{{ product.averageRating }}</span>
+        </div>
+        <p class="review-count">{{ product.reviewCount }} reviews</p>
+        <button 
+          [routerLink]="['/product', product.id]" 
+          class="btn-details">
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

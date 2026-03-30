@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductReviewAPI", "ProductReviewAPI\ProductReviewAPI.csproj", "{B7B8608E-A2A1-0307-A9FD-2DE0D4788671}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7B8608E-A2A1-0307-A9FD-2DE0D4788671}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7B8608E-A2A1-0307-A9FD-2DE0D4788671}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7B8608E-A2A1-0307-A9FD-2DE0D4788671}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7B8608E-A2A1-0307-A9FD-2DE0D4788671}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C7944A0-73C4-4BB3-944B-DD3E932F82BB}
+	EndGlobalSection
+EndGlobal

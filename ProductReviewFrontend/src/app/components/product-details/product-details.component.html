@@ -1,0 +1,148 @@
+<div class="details-container" *ngIf="product">
+  <div class="product-header">
+    <img [src]="getProductImage()" [alt]="product.name" class="product-image-large" (error)="onImageError($event)">
+    
+    <div class="product-meta">
+      <h1 class="product-title">{{ product.name }}</h1>
+      <p class="product-description">{{ product.description }}</p>
+      
+      <div class="price-rating-section">
+        <div class="price">
+          <span class="label">Price:</span>
+          <span class="value">${{ product.price | number: '1.2-2' }}</span>
+        </div>
+        
+        <div class="rating-section">
+          <div class="average-rating">
+            <div class="stars" [title]="product.averageRating + ' out of 5'">
+              <span *ngFor="let star of getStarArray(product.averageRating)">
+                {{ getStar(star) }}
+              </span>
+            </div>
+            <span class="rating-number">{{ product.averageRating }}/5</span>
+          </div>
+          <span class="review-count-badge">{{ product.reviewCount }} reviews</span>
+        </div>
+      </div>
+
+      <div class="rating-distribution">
+        <h4>Rating Distribution</h4>
+        <div class="distribution-items">
+          <div class="distribution-item" *ngFor="let stars of [5, 4, 3, 2, 1]; let i = index">
+            <span class="star-count">{{ stars }}★</span>
+            <div class="bar-container">
+              <div class="bar" [style.width.%]="getDistributionPercentage(ratingDistribution[5-stars])"></div>
+            </div>
+            <span class="count">{{ ratingDistribution[5-stars] }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Customer Reviews</h2>
+    
+    <div class="review-form">
+      <h3>Add Your Review</h3>
+      
+      <div *ngIf="submitSuccess" class="success-message">
+        ✓ Review submitted successfully!
+      </div>
+      
+      <div *ngIf="submitError" class="error-message">
+        ✗ {{ submitError }}
+      </div>
+
+      <form [formGroup]="reviewForm" (ngSubmit)="onSubmitReview()" class="form">
+        <div class="form-group">
+          <label for="customer-name">Your Name:</label>
+          <input 
+            id="customer-name"
+            type="text" 
+            formControlName="customerName"
+            placeholder="Enter your name"
+            class="form-control">
+          <div *ngIf="reviewForm.get('customerName')?.invalid && reviewForm.get('customerName')?.touched" class="error-text">
+            Name is required (min 2 characters)
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating:</label>
+          <div class="rating-input">
+            <select id="rating" formControlName="rating" class="form-control">
+              <option value="5">5 Stars ★★★★★</option>
+              <option value="4">4 Stars ★★★★☆</option>
+              <option value="3">3 Stars ★★★☆☆</option>
+              <option value="2">2 Stars ★★☆☆☆</option>
+              <option value="1">1 Star ★☆☆☆☆</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="comment">Comment:</label>
+          <textarea 
+            id="comment"
+            formControlName="comment"
+            placeholder="Share your experience..."
+            class="form-control"
+            rows="4"></textarea>
+          <div *ngIf="reviewForm.get('comment')?.invalid && reviewForm.get('comment')?.touched" class="error-text">
+            Comment is required (min 5 characters)
+          </div>
+          <div class="char-count">
+            {{ reviewForm.get('comment')?.value?.length || 0 }}/500 characters
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="photo-url">Photo URL (Optional):</label>
+          <input 
+            id="photo-url"
+            type="url" 
+            formControlName="photoUrl"
+            placeholder="Enter image URL (e.g., https://example.com/image.jpg)"
+            class="form-control">
+        </div>
+
+        <button 
+          type="submit" 
+          [disabled]="!reviewForm.valid"
+          class="btn-submit">
+          Submit Review
+        </button>
+      </form>
+    </div>
+
+    <div class="reviews-list">
+      <h3>All Reviews ({{ reviews.length }})</h3>
+      
+      <div *ngIf="reviews.length === 0" class="no-reviews">
+        No reviews yet. Be the first to review!
+      </div>
+
+      <div *ngFor="let review of reviews" class="review-item">
+        <div class="review-header">
+          <span class="reviewer-name">{{ review.customerName }}</span>
+          <span class="review-date">{{ review.createdAt | date: 'short' }}</span>
+        </div>
+        
+        <div class="review-rating">
+          <span *ngFor="let star of getStarArray(review.rating)">
+            {{ getStar(star) }}
+          </span>
+        </div>
+        
+        <p class="review-comment">{{ review.comment }}</p>
+
+        <img *ngIf="review.photoUrl" [src]="review.photoUrl" [alt]="'Photo by ' + review.customerName" class="review-photo" (error)="onImageError($event)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading-container">
+  <p>Loading product details...</p>
+</div>
